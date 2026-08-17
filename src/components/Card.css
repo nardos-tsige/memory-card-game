@@ -1,0 +1,190 @@
+.card-container {
+  perspective: 1000px;
+  cursor: pointer;
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 16px;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-front {
+  background: #FFFFFF;
+  border: 2px solid #F3F4F6;
+  transform: rotateY(180deg);
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.card-front.dark-mode {
+  background: #1A1A2E;
+  border-color: #2D2D44;
+}
+
+.card-front:hover {
+  border-color: #2563EB;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.12);
+  transform: rotateY(180deg) scale(1.02);
+}
+
+.card-front.dark-mode:hover {
+  border-color: #3B82F6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+}
+
+.card-back {
+  background: linear-gradient(145deg, #2563EB, #1D4ED8);
+  transform: rotateY(0deg);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
+}
+
+.card-back-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+}
+
+.card-back-pattern {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.15);
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.card-back-logo {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.4);
+  animation: pulse-slow 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.pokemon-sprite {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+  transition: transform 0.3s ease;
+}
+
+.card-front:hover .pokemon-sprite {
+  transform: scale(1.08);
+}
+
+.pokemon-name {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  color: #111827;
+  text-align: center;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease;
+}
+
+.card-front.dark-mode .pokemon-name {
+  color: #E5E7EB;
+}
+
+@media (max-width: 768px) {
+  .card-container {
+    border-radius: 12px;
+  }
+  
+  .card-front,
+  .card-back {
+    border-radius: 12px;
+  }
+
+  .pokemon-name {
+    font-size: 11px;
+  }
+
+  .pokemon-sprite {
+    width: 75%;
+    height: 75%;
+  }
+
+  .card-back-pattern {
+    font-size: 28px;
+  }
+
+  .card-back-logo {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container {
+    border-radius: 10px;
+  }
+  
+  .card-front,
+  .card-back {
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  .pokemon-name {
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .pokemon-sprite {
+    width: 70%;
+    height: 70%;
+  }
+
+  .card-back-pattern {
+    font-size: 20px;
+  }
+
+  .card-back-logo {
+    font-size: 14px;
+  }
+}
