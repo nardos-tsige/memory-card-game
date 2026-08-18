@@ -1,0 +1,71 @@
+.difficulty-selector {
+  display: flex;
+  gap: 6px;
+  background: #F9FAFB;
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid #F3F4F6;
+}
+
+.difficulty-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6B7280;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.difficulty-btn i {
+  font-size: 14px;
+}
+
+.difficulty-btn:hover:not(:disabled) {
+  color: #111827;
+  background: #F3F4F6;
+}
+
+.difficulty-btn.active {
+  background: #2563EB;
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.difficulty-btn.active:hover:not(:disabled) {
+  background: #1D4ED8;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+}
+
+.difficulty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .difficulty-selector {
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .difficulty-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .difficulty-btn span {
+    display: none;
+  }
+
+  .difficulty-btn i {
+    font-size: 16px;
+  }
+}
