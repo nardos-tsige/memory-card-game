@@ -1,0 +1,132 @@
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 400px;
+}
+
+.spinner-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  animation: spin-ring 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinner-ring:nth-child(1) {
+  border-top-color: #2563EB;
+  animation-delay: 0s;
+}
+
+.spinner-ring:nth-child(2) {
+  border-right-color: #1D4ED8;
+  animation-delay: 0.2s;
+  width: 85%;
+  height: 85%;
+  top: 7.5%;
+  left: 7.5%;
+}
+
+.spinner-ring:nth-child(3) {
+  border-bottom-color: #60A5FA;
+  animation-delay: 0.4s;
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+}
+
+.loading-spinner.dark-mode .spinner-ring:nth-child(1) {
+  border-top-color: #3B82F6;
+}
+
+.loading-spinner.dark-mode .spinner-ring:nth-child(2) {
+  border-right-color: #60A5FA;
+}
+
+.loading-spinner.dark-mode .spinner-ring:nth-child(3) {
+  border-bottom-color: #93C5FD;
+}
+
+@keyframes spin-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 1;
+}
+
+.spinner-content i {
+  font-size: 28px;
+  color: #2563EB;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+  transition: color 0.3s ease;
+}
+
+.loading-spinner.dark-mode .spinner-content i {
+  color: #3B82F6;
+}
+
+.spinner-content p {
+  font-size: 15px;
+  color: #6B7280;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.loading-spinner.dark-mode .spinner-content p {
+  color: #9CA3AF;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 768px) {
+  .loading-spinner {
+    min-height: 300px;
+    padding: 40px 20px;
+  }
+
+  .spinner-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .spinner-content i {
+    font-size: 24px;
+  }
+
+  .spinner-content p {
+    font-size: 13px;
+  }
+}
