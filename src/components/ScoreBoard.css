@@ -1,0 +1,124 @@
+.score-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 18px 40px;
+  margin-bottom: 28px;
+  border: 2px solid #F3F4F6;
+  transition: all 0.3s ease;
+}
+
+.score-board.dark-mode {
+  background: #1A1A2E;
+  border-color: #2D2D44;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #6B7280;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.score-board.dark-mode .score-label {
+  color: #9CA3AF;
+}
+
+.score-label i {
+  font-size: 14px;
+}
+
+.score-label i.fa-star {
+  color: #F59E0B;
+}
+
+.score-label i.fa-trophy {
+  color: #2563EB;
+}
+
+.score-board.dark-mode .score-label i.fa-trophy {
+  color: #60A5FA;
+}
+
+.score-value {
+  font-size: 38px;
+  font-weight: 900;
+  font-style: italic;
+  color: #111827;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.score-board.dark-mode .score-value {
+  color: #FFFFFF;
+}
+
+.score-divider {
+  width: 2px;
+  height: 48px;
+  background: #E5E7EB;
+  transition: background 0.3s ease;
+}
+
+.score-board.dark-mode .score-divider {
+  background: #3D3D5C;
+}
+
+@media (max-width: 768px) {
+  .score-board {
+    padding: 14px 20px;
+    gap: 24px;
+    border-radius: 12px;
+  }
+
+  .score-value {
+    font-size: 30px;
+  }
+
+  .score-label {
+    font-size: 10px;
+  }
+
+  .score-divider {
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .score-board {
+    padding: 12px 16px;
+    gap: 16px;
+  }
+
+  .score-value {
+    font-size: 26px;
+  }
+
+  .score-label {
+    font-size: 9px;
+  }
+
+  .score-label i {
+    font-size: 11px;
+  }
+
+  .score-divider {
+    height: 28px;
+  }
+}
