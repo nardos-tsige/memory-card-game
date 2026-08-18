@@ -1,0 +1,34 @@
+.win-icon {
+  background: #FEF3C7;
+}
+
+.modal.dark-mode .win-icon {
+  background: #451A03;
+}
+
+.win-icon i {
+  color: #F59E0B;
+  animation: crown-glow 2s ease-in-out infinite;
+}
+
+.modal.dark-mode .win-icon i {
+  color: #FBBF24;
+}
+
+@keyframes crown-glow {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.modal.dark-mode .modal-btn {
+  background: #F59E0B;
+}
+
+.modal.dark-mode .modal-btn:hover {
+  background: #D97706;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+}
